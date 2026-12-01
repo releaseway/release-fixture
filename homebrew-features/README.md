@@ -48,6 +48,31 @@ fixture tag, with both `tag` and matching `automation-ref`. The official
 Homebrew gate requires both successful run IDs at the same candidate SHA. The two
 campaigns may use different fixture commits; each is checked against its own run.
 
+## Verify optional runner selection
+
+Use [runner-acceptance.yml](runner-acceptance.yml) to exercise a candidate that
+accepts `runner-overrides`. Replace `CANDIDATE_SHA` with the full reviewed
+Homebrew Actions commit and place the workflow under `.github/workflows/` in
+the fixture repository. This supplemental workflow stays outside the fixed-runner
+approval campaign.
+
+Use the source SHA and version from an accepted feature campaign whose macOS
+prebuilt Formula is still current in the fixture tap. Keep other writers to
+`releaseway/homebrew-tap-fixture` idle during the check. Run the three cases
+against the same source and version.
+
+| Case | Expected result |
+| --- | --- |
+| `default` | Generation selects `macos-latest`. The validation aggregate contains one `macos-arm64` receipt with that requested label and observed Darwin/arm64. |
+| `override` | Generation selects `macos-15`. The aggregate records that label and the same observed OS/CPU. The Formula SHA-256 matches the default case. Use an accessible ARM64 label if the fixture caller has dedicated capacity. |
+| `wrong-host` | `Verify native job host` fails with `Native OS mismatch` on Ubuntu. No native receipt is uploaded, the publish job is skipped, and the tap HEAD stays at its pre-run SHA. |
+
+Download each successful run's `homebrew-validation-*` artifact to compare
+`formula_sha256`, `runners`, and `native_receipts[].requested_runner` and `.runtime`.
+For the failing run, compare the tap HEAD before and after with
+`gh api repos/releaseway/homebrew-tap-fixture/git/ref/heads/main --jq '.object.sha'`
+and inspect the specific host guard failure in the job log.
+
 ## Required results
 
 The source campaign publishes r0, snapshots tap T0, publishes r1 from A/spec B,
