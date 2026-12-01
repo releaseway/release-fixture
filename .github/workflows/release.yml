@@ -34,7 +34,7 @@ jobs:
 
       - name: Resolve fixture tag
         id: release
-        uses: releaseway/actions/prepare@ffbe66ca35cbd7edcd6a10806228db76b6a84baf # v0.7.0
+        uses: releaseway/actions/prepare@b6f17f2ffe2c8fd92bdf6be4729e1e56d151bef3 # v0.8.0
         with:
           mode: ${{ inputs.mode }}
           tag: ${{ inputs.tag }}
@@ -44,7 +44,7 @@ jobs:
 
       - name: Publish fixture release
         id: publish
-        uses: releaseway/actions@ffbe66ca35cbd7edcd6a10806228db76b6a84baf # v0.7.0
+        uses: releaseway/actions@b6f17f2ffe2c8fd92bdf6be4729e1e56d151bef3 # v0.8.0
         with:
           tag: ${{ steps.release.outputs.tag }}
           commit: ${{ steps.release.outputs.commit }}
