@@ -1,0 +1,41 @@
+name: Verify native Homebrew runner selection
+run-name: Homebrew runner selection (${{ inputs.case }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      case:
+        description: Native validation runner to exercise
+        required: true
+        type: choice
+        options: [default, override, wrong-host]
+      source-commit:
+        description: Full fixture source SHA from the feature campaign
+        required: true
+        type: string
+      version:
+        description: Version from the matching immutable homebrew-features release
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homebrew-runner-acceptance
+  cancel-in-progress: false
+
+jobs:
+  homebrew:
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@26364d2e652b6cebd651339316efaffb5e0ed24d
+    with:
+      commit: ${{ inputs.source-commit }}
+      version: ${{ inputs.version }}
+      tap-repository: releaseway/homebrew-tap-fixture
+      spec-path: .github/homebrew/features/macos.yml
+      runner-overrides: >-
+        ${{ inputs.case == 'override' && '{"macos-arm64":"macos-15"}'
+            || inputs.case == 'wrong-host' && '{"macos-arm64":"ubuntu-24.04"}'
+            || '{}' }}
+    secrets:
+      tap_deploy_key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
