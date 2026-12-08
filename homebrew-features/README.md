@@ -64,7 +64,7 @@ against the same source and version.
 | Case | Expected result |
 | --- | --- |
 | `default` | Generation selects `macos-latest`. The validation aggregate contains one `macos-arm64` receipt with that requested label and observed Darwin/arm64. |
-| `override` | Generation selects `macos-15`. The aggregate records that label and the same observed OS/CPU. The Formula SHA-256 matches the default case. Use an accessible ARM64 label if the fixture caller has dedicated capacity. |
+| `override` | Generation selects `macos-26`, a label distinct from the default `macos-latest`. The aggregate records that label and the same observed OS/CPU. The Formula SHA-256 matches the default case. Use an accessible ARM64 label if the fixture caller has dedicated capacity. |
 | `wrong-host` | `Verify native job host` fails with `Native OS mismatch` on Ubuntu. No native receipt is uploaded, the publish job is skipped, and the tap HEAD stays at its pre-run SHA. |
 
 Download each successful run's `homebrew-validation-*` artifact to compare

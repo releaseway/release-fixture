@@ -34,7 +34,7 @@ jobs:
       tap-repository: releaseway/homebrew-tap-fixture
       spec-path: .github/homebrew/features/macos.yml
       runner-overrides: >-
-        ${{ inputs.case == 'override' && '{"macos-arm64":"macos-15"}'
+        ${{ inputs.case == 'override' && '{"macos-arm64":"macos-26"}'
             || inputs.case == 'wrong-host' && '{"macos-arm64":"ubuntu-24.04"}'
             || '{}' }}
     secrets:
