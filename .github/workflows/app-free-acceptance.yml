@@ -189,7 +189,7 @@ jobs:
   homebrew:
     if: ${{ inputs.homebrew }}
     needs: release
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@7e351bd4f3ea1aa0070e4d6556bb5130df2401e6
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@4ae725a5d94aa0eab7dc8a913011c4231fd38349 # v0.6.1
     with:
       tap-repository: releaseway/homebrew-tap-fixture
       spec-path: .github/homebrew/app-free-formula.yml
@@ -206,7 +206,7 @@ jobs:
       deployments: read
       pages: write
       id-token: write
-    uses: releaseway/actions/.github/workflows/distribute-pages.yml@b6f17f2ffe2c8fd92bdf6be4729e1e56d151bef3
+    uses: releaseway/actions/.github/workflows/distribute-pages.yml@b0e9c08b47715336ec6bd166b59f65a692277c7a # v0.8.2
     with:
       tag: ${{ needs.release.outputs.tag }}
       files: version.txt
