@@ -66,12 +66,28 @@ against the same source and version.
 | `default` | Generation selects `macos-latest`. The validation aggregate contains one `macos-arm64` receipt with that requested label and observed Darwin/arm64. |
 | `override` | Generation selects `macos-26`, a label distinct from the default `macos-latest`. The aggregate records that label and the same observed OS/CPU. The Formula SHA-256 matches the default case. Use an accessible ARM64 label if the fixture caller has dedicated capacity. |
 | `wrong-host` | `Verify native job host` fails with `Native OS mismatch` on Ubuntu. No native receipt is uploaded, the publish job is skipped, and the tap HEAD stays at its pre-run SHA. |
+| `generate rerun` | After a successful `default` or `override` run, re-run only `homebrew / generate`. Attempt 2 re-runs generate, validate, `homebrew-check` and publish, all successful. The attempt 2 aggregate records `run_attempt: 2`, publish reports `unchanged`, and the tap HEAD stays at its pre-run SHA. |
+| `failed-job rerun` | After a `wrong-host` run, re-run failed jobs. Attempt 2 validate and `homebrew-check` fail with `attempt mismatch (generate=1, current=2)`, the publish job is skipped, and the tap HEAD stays at its pre-run SHA. |
 
 Download each successful run's `homebrew-validation-*` artifact to compare
 `formula_sha256`, `runners`, and `native_receipts[].requested_runner` and `.runtime`.
 For the failing run, compare the tap HEAD before and after with
 `gh api repos/releaseway/homebrew-tap-fixture/git/ref/heads/main --jq '.object.sha'`
 and inspect the specific host guard failure in the job log.
+
+For the two rerun cases, start from a finished run of the matching case:
+
+```sh
+gh run view <run-id> -R releaseway/release-fixture --json jobs \
+  --jq '.jobs[] | select(.name == "homebrew / generate") | .databaseId'
+gh run rerun --job <generate-job-id> -R releaseway/release-fixture   # generate rerun
+gh run rerun <run-id> --failed -R releaseway/release-fixture         # failed-job rerun
+gh run view <run-id> -R releaseway/release-fixture --attempt 2 --log-failed \
+  | grep 'attempt mismatch (generate=1, current=2)' | cut -f1 | sort -u
+```
+
+For the generate rerun, pick the attempt 2 `homebrew-validation-*` artifact; each
+attempt uploads its own aggregate under a new invocation ID.
 
 ## Required results
 
