@@ -49,4 +49,7 @@ cases = {"revision-decrease": (source, source, "source"),
          "missing-asset": (source, source, "missing")}
 commit, spec_commit, path = cases[env["CASE"]]
 with open(env["GITHUB_OUTPUT"], "a") as stream:
-    stream.write("commit=" + commit + "\nspec-commit=" + spec_commit + "\nspec-path=.github/homebrew/features/" + path + ".yml\n")
+    # Only specs that require macos-arm64 may name it in runner-overrides.
+    overrides = '{"macos-arm64":"macos-26"}' if path == "source" else "{}"
+    stream.write("commit=" + commit + "\nspec-commit=" + spec_commit + "\nspec-path=.github/homebrew/features/" + path + ".yml\n"
+                 + "runner-overrides=" + overrides + "\n")

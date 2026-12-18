@@ -6,7 +6,7 @@ on:
       automation-ref:
         description: Full reviewed Homebrew SHA matching every committed reusable workflow pin
         required: true
-        default: d1c346c9ea2f1d3f884410cd88aceed1ed448251
+        default: f20dd7b38cb3f1aa4125823b30445b4a358cebde
         type: string
 
 permissions:
@@ -75,7 +75,7 @@ jobs:
 
   check-source:
     needs: prepare
-    uses: releaseway/homebrew-actions/.github/workflows/check.yml@d1c346c9ea2f1d3f884410cd88aceed1ed448251
+    uses: releaseway/homebrew-actions/.github/workflows/check.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       spec-commit: ${{ needs.prepare.outputs.spec-commit }}
@@ -84,12 +84,13 @@ jobs:
 
   source-r0:
     needs: [prepare, check-source]
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@d1c346c9ea2f1d3f884410cd88aceed1ed448251
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       version: ${{ needs.prepare.outputs.version }}
       tap-repository: releaseway/homebrew-tap-fixture
       spec-path: .github/homebrew/features/source.yml
+      runner-overrides: '{"macos-arm64":"macos-26"}'
     secrets:
       tap_deploy_key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
 
@@ -115,13 +116,14 @@ jobs:
 
   source-r1:
     needs: [prepare, capture-r0]
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@d1c346c9ea2f1d3f884410cd88aceed1ed448251
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       spec-commit: ${{ needs.prepare.outputs.spec-commit }}
       version: ${{ needs.prepare.outputs.version }}
       tap-repository: releaseway/homebrew-tap-fixture
       spec-path: .github/homebrew/features/source.yml
+      runner-overrides: '{"macos-arm64":"macos-26"}'
     secrets:
       tap_deploy_key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
 
@@ -147,19 +149,20 @@ jobs:
 
   source-rerun:
     needs: [prepare, capture-r1]
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@d1c346c9ea2f1d3f884410cd88aceed1ed448251
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       spec-commit: ${{ needs.prepare.outputs.spec-commit }}
       version: ${{ needs.prepare.outputs.version }}
       tap-repository: releaseway/homebrew-tap-fixture
       spec-path: .github/homebrew/features/source.yml
+      runner-overrides: '{"macos-arm64":"macos-26"}'
     secrets:
       tap_deploy_key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
 
   prebuilt-linux:
     needs: prepare
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@d1c346c9ea2f1d3f884410cd88aceed1ed448251
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       version: ${{ needs.prepare.outputs.version }}
@@ -170,23 +173,25 @@ jobs:
 
   prebuilt-macos:
     needs: prepare
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@d1c346c9ea2f1d3f884410cd88aceed1ed448251
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       version: ${{ needs.prepare.outputs.version }}
       tap-repository: releaseway/homebrew-tap-fixture
       spec-path: .github/homebrew/features/macos.yml
+      runner-overrides: '{"macos-arm64":"macos-26"}'
     secrets:
       tap_deploy_key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
 
   prebuilt-mixed:
     needs: prepare
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@d1c346c9ea2f1d3f884410cd88aceed1ed448251
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       version: ${{ needs.prepare.outputs.version }}
       tap-repository: releaseway/homebrew-tap-fixture
       spec-path: .github/homebrew/features/mixed.yml
+      runner-overrides: '{"macos-arm64":"macos-26"}'
     secrets:
       tap_deploy_key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
 
@@ -231,7 +236,7 @@ jobs:
       matrix:
         include:
           - platform: macos-arm64
-            runner: macos-latest
+            runner: macos-26
           - platform: macos-x86_64
             runner: macos-15-intel
           - platform: linux-arm64

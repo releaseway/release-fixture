@@ -47,6 +47,7 @@ jobs:
       commit: ${{ steps.case.outputs.commit }}
       spec-commit: ${{ steps.case.outputs.spec-commit }}
       spec-path: ${{ steps.case.outputs.spec-path }}
+      runner-overrides: ${{ steps.case.outputs.runner-overrides }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,12 +68,13 @@ jobs:
 
   reject:
     needs: resolve
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@d1c346c9ea2f1d3f884410cd88aceed1ed448251
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
     with:
       commit: ${{ needs.resolve.outputs.commit }}
       spec-commit: ${{ needs.resolve.outputs.spec-commit }}
       version: ${{ inputs.version }}
       tap-repository: releaseway/homebrew-tap-fixture
       spec-path: ${{ needs.resolve.outputs.spec-path }}
+      runner-overrides: ${{ needs.resolve.outputs.runner-overrides }}
     secrets:
       tap_deploy_key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}

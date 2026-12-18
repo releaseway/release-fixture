@@ -12,7 +12,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = ["macos-arm64", "macos-x86_64", "linux-arm64", "linux-x86_64"]
-RUNNERS = dict(zip(TARGETS, ["macos-latest", "macos-15-intel", "ubuntu-24.04-arm", "ubuntu-24.04"]))
+# The campaign selects macos-26 for macOS arm64 through runner-overrides.
+RUNNERS = dict(zip(TARGETS, ["macos-26", "macos-15-intel", "ubuntu-24.04-arm", "ubuntu-24.04"]))
 CONTEXT_KEYS = ["formula", "formula_sha256", "source_commit", "spec_commit", "spec_path", "spec_sha256", "version",
                 "version_scheme", "revision", "declaration_mode", "declared_platforms", "required_platforms", "runners"]
 ROLES = {
