@@ -6,7 +6,7 @@ on:
       action-ref:
         description: Full releaseway/actions candidate SHA; stable pin by default.
         required: true
-        default: 15aacb299a47fc60e5912af692f5a78382ebee04 # v0.9.0
+        default: d0ffa47210620ca523305888b68af27baec5242d # v0.9.1
         type: string
       suite:
         description: Acceptance suite to run.

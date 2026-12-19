@@ -206,7 +206,7 @@ jobs:
       deployments: read
       pages: write
       id-token: write
-    uses: releaseway/actions/.github/workflows/distribute-pages.yml@15aacb299a47fc60e5912af692f5a78382ebee04 # v0.8.2
+    uses: releaseway/actions/.github/workflows/distribute-pages.yml@d0ffa47210620ca523305888b68af27baec5242d # v0.9.1
     with:
       tag: ${{ needs.release.outputs.tag }}
       files: version.txt
