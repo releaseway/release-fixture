@@ -6,7 +6,7 @@ on:
       automation-ref:
         description: Full reviewed Homebrew SHA matching every committed reusable workflow pin
         required: true
-        default: f20dd7b38cb3f1aa4125823b30445b4a358cebde
+        default: f9e9f634da419d5182560689c338367580091ff0
         type: string
 
 permissions:
@@ -75,7 +75,7 @@ jobs:
 
   check-source:
     needs: prepare
-    uses: releaseway/homebrew-actions/.github/workflows/check.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
+    uses: releaseway/homebrew-actions/.github/workflows/check.yml@f9e9f634da419d5182560689c338367580091ff0
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       spec-commit: ${{ needs.prepare.outputs.spec-commit }}
@@ -84,7 +84,7 @@ jobs:
 
   source-r0:
     needs: [prepare, check-source]
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f9e9f634da419d5182560689c338367580091ff0
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       version: ${{ needs.prepare.outputs.version }}
@@ -116,7 +116,7 @@ jobs:
 
   source-r1:
     needs: [prepare, capture-r0]
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f9e9f634da419d5182560689c338367580091ff0
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       spec-commit: ${{ needs.prepare.outputs.spec-commit }}
@@ -149,7 +149,7 @@ jobs:
 
   source-rerun:
     needs: [prepare, capture-r1]
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f9e9f634da419d5182560689c338367580091ff0
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       spec-commit: ${{ needs.prepare.outputs.spec-commit }}
@@ -162,7 +162,7 @@ jobs:
 
   prebuilt-linux:
     needs: prepare
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f9e9f634da419d5182560689c338367580091ff0
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       version: ${{ needs.prepare.outputs.version }}
@@ -174,7 +174,7 @@ jobs:
   prebuilt-macos:
     # Start after the source chain so hosted macOS arm64 jobs are requested a few at a time.
     needs: [prepare, source-rerun]
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f9e9f634da419d5182560689c338367580091ff0
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       version: ${{ needs.prepare.outputs.version }}
@@ -186,7 +186,7 @@ jobs:
 
   prebuilt-mixed:
     needs: [prepare, prebuilt-macos]
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f9e9f634da419d5182560689c338367580091ff0
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
       version: ${{ needs.prepare.outputs.version }}

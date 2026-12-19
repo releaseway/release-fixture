@@ -9,13 +9,13 @@ permissions:
 
 jobs:
   check-source:
-    uses: releaseway/homebrew-actions/.github/workflows/check.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
+    uses: releaseway/homebrew-actions/.github/workflows/check.yml@f9e9f634da419d5182560689c338367580091ff0
     with:
       tap-repository: releaseway/homebrew-tap-fixture
       spec-path: .github/homebrew/source-formula.yml
 
   check-release:
-    uses: releaseway/homebrew-actions/.github/workflows/check.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
+    uses: releaseway/homebrew-actions/.github/workflows/check.yml@f9e9f634da419d5182560689c338367580091ff0
     with:
       tap-repository: releaseway/homebrew-tap-fixture
       spec-path: .github/homebrew/formula.yml
