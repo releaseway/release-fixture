@@ -172,7 +172,8 @@ jobs:
       tap_deploy_key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
 
   prebuilt-macos:
-    needs: prepare
+    # Start after the source chain so hosted macOS arm64 jobs are requested a few at a time.
+    needs: [prepare, source-rerun]
     uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
@@ -184,7 +185,7 @@ jobs:
       tap_deploy_key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
 
   prebuilt-mixed:
-    needs: prepare
+    needs: [prepare, prebuilt-macos]
     uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f20dd7b38cb3f1aa4125823b30445b4a358cebde
     with:
       commit: ${{ needs.prepare.outputs.source-commit }}
@@ -280,7 +281,7 @@ jobs:
           if-no-files-found: error
 
   negative-cases:
-    needs: [prepare, snapshot, source-r1]
+    needs: [prepare, snapshot, source-r1, consumers]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
