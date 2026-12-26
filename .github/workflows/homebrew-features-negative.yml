@@ -68,7 +68,7 @@ jobs:
 
   reject:
     needs: resolve
-    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@f9e9f634da419d5182560689c338367580091ff0
+    uses: releaseway/homebrew-actions/.github/workflows/publish.yml@8af89f0c59c3bdfcf31afcc8e6d1c2e659f52690
     with:
       commit: ${{ needs.resolve.outputs.commit }}
       spec-commit: ${{ needs.resolve.outputs.spec-commit }}
