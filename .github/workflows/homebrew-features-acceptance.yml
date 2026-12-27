@@ -48,13 +48,13 @@ jobs:
           VERSION: ${{ steps.dataset.outputs.version }}
         run: python3 scripts/build-homebrew-feature-fixtures.py --version "$VERSION"
       - name: Bind immutable fixture tag
-        uses: releaseway/actions/prepare@d0ffa47210620ca523305888b68af27baec5242d # v0.9.1
+        uses: releaseway/actions/prepare@fb99ef50edd2ee9d606cc54692ba0d3cd990f908 # v0.10.0
         with:
           mode: tag
           tag: ${{ steps.dataset.outputs.release-tag }}
           commit: ${{ steps.dataset.outputs.source-commit }}
       - name: Publish isolated immutable native assets
-        uses: releaseway/actions@d0ffa47210620ca523305888b68af27baec5242d # v0.9.1
+        uses: releaseway/actions@fb99ef50edd2ee9d606cc54692ba0d3cd990f908 # v0.10.0
         with:
           tag: ${{ steps.dataset.outputs.release-tag }}
           commit: ${{ steps.dataset.outputs.source-commit }}

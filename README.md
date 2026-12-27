@@ -123,7 +123,7 @@ pending or failed run.
 | `releaseway/homebrew-actions` | `test.yml` | `homebrew-acceptance.yml` source + release Formulae and `homebrew-features-acceptance.yml` 21-case revision/platform campaign |
 
 For actions, supply full `action-ref` and an existing `notes-acceptance-*`
-`publish-tag`. All three suites must succeed. Individual suites remain diagnostic.
+`publish-tag`. Run `acceptance-tag.yml` on `main` to create that tag for its commit. All three suites must succeed. Individual suites remain diagnostic.
 Set `upload-concurrency` to exercise the candidate's upload limit (default `1`,
 range `1`–`8`). Publication, identical rerun and explicit verification use the
 same value; complete acceptance evidence records it. Candidates accepting this
